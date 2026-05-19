@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice & Ember — Fine Indian Dining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --ember: #d4522a;
+  --cream: #f5efe6;
+  --dark: #0e0b08;
+  --dark2: #1a1510;
+  --dark3: #251e15;
+  --text-muted: rgba(245,239,230,0.55);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 22px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(14,11,8,0.95) 0%, transparent 100%);
+  backdrop-filter: blur(2px);
+}
+
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity 0.3s, color 0.3s;
+}
+.nav-links a:hover { opacity: 1; color: var(--gold); }
+
+.nav-cta {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 10px 22px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+  border-radius: 2px;
+}
+.nav-cta:hover { background: var(--gold); color: var(--dark); }
+
+/* hamburger mobile */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 1.5px; background: var(--cream); display: block; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(212,82,42,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 80% 70%, rgba(201,168,76,0.08) 0%, transparent 60%),
+    linear-gradient(160deg, #0e0b08 0%, #1a1208 40%, #0e0b08 100%);
+}
+
+/* decorative ember particles */
+.particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: float-up linear infinite;
+  opacity: 0;
+}
+.p1 { width:3px; height:3px; background:var(--gold); left:15%; animation-duration:8s; animation-delay:0s; }
+.p2 { width:2px; height:2px; background:var(--ember); left:30%; animation-duration:11s; animation-delay:2s; }
+.p3 { width:4px; height:4px; background:var(--gold-light); left:55%; animation-duration:7s; animation-delay:1s; }
+.p4 { width:2px; height:2px; background:var(--ember); left:70%; animation-duration:9s; animation-delay:3s; }
+.p5 { width:3px; height:3px; background:var(--gold); left:85%; animation-duration:12s; animation-delay:0.5s; }
+.p6 { width:2px; height:2px; background:var(--gold-light); left:42%; animation-duration:10s; animation-delay:4s; }
+
+@keyframes float-up {
+  0%   { transform: translateY(110vh) translateX(0); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-10vh) translateX(40px); opacity: 0; }
+}
+
+/* gold divider line */
+.ornament {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 28px;
+  justify-content: center;
+}
+.ornament-line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.ornament-line.r { background: linear-gradient(90deg, var(--gold), transparent); }
+.ornament-diamond {
+  width: 7px; height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: 0 24px;
+  animation: hero-in 1.4s ease both;
+}
+
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  animation: hero-in 1.2s 0.2s ease both;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(54px, 12vw, 110px);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -1px;
+  margin-bottom: 6px;
+  animation: hero-in 1.2s 0.35s ease both;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-title .amp {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.7em;
+  color: var(--ember);
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(16px, 3vw, 22px);
+  font-style: italic;
+  color: var(--text-muted);
+  margin: 24px 0 48px;
+  animation: hero-in 1.2s 0.5s ease both;
+}
+
+.hero-btns {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  animation: hero-in 1.2s 0.65s ease both;
+}
+
+.btn-primary {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  padding: 16px 36px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--dark);
+  text-decoration: none;
+  border-radius: 2px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 30px rgba(201,168,76,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(201,168,76,0.45); }
+
+.btn-outline {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  padding: 16px 36px;
+  border: 1px solid rgba(245,239,230,0.3);
+  color: var(--cream);
+  text-decoration: none;
+  border-radius: 2px;
+  transition: border-color 0.3s, color 0.3s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  animation: hero-in 1.2s 1s ease both;
+}
+.hero-scroll span { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); }
+.scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scroll-pulse 2s ease-in-out infinite; }
+@keyframes scroll-pulse { 0%,100%{opacity:0.4;height:40px} 50%{opacity:1;height:56px} }
+
+/* ── SECTION BASE ── */
+section { padding: 100px 24px; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+
+.section-tag {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-tag::after { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); opacity: 0.5; }
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 7vw, 64px);
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+.section-title em { font-style: italic; color: var(--gold-light); }
+
+.section-body {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-muted);
+  max-width: 520px;
+}
+
+/* ── ABOUT ── */
+.about { background: var(--dark2); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+}
+.about-img-frame {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: linear-gradient(135deg, var(--dark3), #2a1f0e);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.about-img-frame::before {
+  content: '🍛';
+  font-size: 100px;
+  position: absolute;
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  opacity: 0.4;
+  filter: saturate(0.5);
+}
+.about-img-frame::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, var(--dark2) 0%, transparent 40%);
+}
+
+.about-badge {
+  position: absolute;
+  bottom: -20px; right: -20px;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--ember));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  box-shadow: 0 8px 40px rgba(212,82,42,0.35);
+}
+.about-badge .num { font-size: 32px; font-weight: 600; color: var(--dark); line-height: 1; }
+.about-badge .lbl { font-size: 9px; letter-spacing: 1.5px; color: var(--dark); opacity: 0.7; text-transform: uppercase; }
+
+.about-stats { display: flex; gap: 32px; margin-top: 40px; }
+.stat { border-left: 1px solid rgba(201,168,76,0.3); padding-left: 20px; }
+.stat-num { font-family: 'Cormorant Garamond', serif; font-size: 40px; color: var(--gold); line-height: 1; }
+.stat-lbl { font-size: 11px; letter-spacing: 1.5px; color: var(--text-muted); text-transform: uppercase; margin-top: 4px; }
+
+/* ── MENU ── */
+.menu { background: var(--dark); }
+.menu-tabs {
+  display: flex; gap: 0; margin-bottom: 56px;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.menu-tab {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 14px 28px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+  background: none; border-top: none; border-left: none; border-right: none;
+}
+.menu-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2px; }
+
+.menu-card {
+  background: var(--dark2);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  cursor: default;
+}
+.menu-card:hover { background: var(--dark3); }
+.menu-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.menu-card:hover::before { opacity: 1; }
+
+.menu-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.menu-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; line-height: 1.2; }
+.menu-price { font-family: 'Cinzel', serif; font-size: 14px; color: var(--gold); white-space: nowrap; margin-left: 12px; }
+.menu-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+.menu-tag { display: inline-block; margin-top: 12px; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border: 1px solid rgba(201,168,76,0.3); color: var(--gold); border-radius: 20px; }
+
+/* ── GALLERY ── */
+.gallery { background: var(--dark2); padding: 80px 0; }
+.gallery-title-wrap { padding: 0 24px 48px; max-width: 1100px; margin: 0 auto; }
+.gallery-scroll {
+  display: flex; gap: 16px; overflow-x: auto; padding: 0 24px;
+  scrollbar-width: none;
+}
+.gallery-scroll::-webkit-scrollbar { display: none; }
+.gallery-item {
+  flex-shrink: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  background: var(--dark3);
+}
+.g1 { width: 280px; height: 380px; }
+.g2 { width: 200px; height: 380px; }
+.g3 { width: 320px; height: 380px; }
+.g4 { width: 240px; height: 380px; }
+.g5 { width: 280px; height: 380px; }
+
+.gallery-item-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 60px;
+  background: linear-gradient(135deg, var(--dark3), #201508);
+  transition: transform 0.5s ease;
+}
+.gallery-item:hover .gallery-item-inner { transform: scale(1.06); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(14,11,8,0.8) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex; align-items: flex-end; padding: 20px;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--cream); }
+
+/* ── TESTIMONIALS ── */
+.testimonials { background: var(--dark); }
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-top: 56px; }
+.testi-card {
+  background: var(--dark2);
+  padding: 36px;
+  border-radius: 4px;
+  border-top: 1px solid rgba(201,168,76,0.2);
+  position: relative;
+}
+.testi-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.3;
+  position: absolute;
+  top: 20px; left: 32px;
+}
+.testi-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--cream);
+  margin-bottom: 24px;
+  padding-top: 20px;
+}
+.testi-stars { color: var(--gold); font-size: 13px; margin-bottom: 14px; letter-spacing: 3px; }
+.testi-name { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; color: var(--gold); }
+.testi-location { font-size: 11px; color: var(--text-muted); margin-top: 2px; letter-spacing: 1px; }
+
+/* ── RESERVATION ── */
+.reservation { background: var(--dark2); }
+.res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.res-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+.form-group label { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); opacity: 0.8; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 2px;
+  padding: 13px 16px;
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.3s;
+  -webkit-appearance: none;
+}
+.form-group select option { background: var(--dark3); }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--gold); }
+.form-group textarea { resize: none; height: 90px; }
+.btn-reserve {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--dark);
+  border: none; cursor: pointer; border-radius: 2px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 24px rgba(201,168,76,0.25);
+  margin-top: 8px;
+}
+.btn-reserve:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(201,168,76,0.4); }
+
+.res-info { display: flex; flex-direction: column; gap: 32px; }
+.info-item { display: flex; gap: 20px; align-items: flex-start; }
+.info-icon { font-size: 22px; margin-top: 2px; flex-shrink: 0; }
+.info-label { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 6px; }
+.info-val { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+/* ── FOOTER ── */
+footer {
+  background: #070503;
+  padding: 60px 24px 32px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+.footer-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 16px;
+  margin-bottom: 36px;
+}
+.footer-links { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+.footer-links a { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-divider { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); margin: 0 auto 24px; }
+.footer-bottom { font-size: 11px; color: rgba(245,239,230,0.2); letter-spacing: 1px; }
+.footer-credit { margin-top: 6px; font-size: 11px; color: rgba(201,168,76,0.4); letter-spacing: 1.5px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 18px 20px; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+
+  .about-grid, .res-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-visual { max-width: 300px; }
+  .about-img-frame { aspect-ratio: 4/3; }
+  .about-stats { flex-wrap: wrap; }
+
+  .form-row { grid-template-columns: 1fr; }
+
+  .menu-grid { grid-template-columns: 1fr; }
+  .menu-tabs { overflow-x: auto; padding-bottom: 2px; white-space: nowrap; }
+
+  .hero-btns { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SPICE & EMBER</a>
+  <ul class="nav-links">
+    <li><a href="#about">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reservation">Reserve</a></li>
+  </ul>
+  <a href="#reservation" class="nav-cta">Book a Table</a>
+  <div class="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="particles">
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+    <div class="particle p5"></div>
+    <div class="particle p6"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. 2018 · Chennai, India</p>
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line r"></div>
+    </div>
+    <h1 class="hero-title">
+      <em>Spice</em><br>
+      <span class="amp">&</span><br>
+      Ember
+    </h1>
+    <p class="hero-subtitle">Where ancient recipes meet modern fire</p>
+    <div class="hero-btns">
+      <a href="#reservation" class="btn-primary">Reserve a Table</a>
+      <a href="#menu" class="btn-outline">Explore Menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-img-frame"></div>
+        <div class="about-badge">
+          <span class="num">6</span>
+          <span class="lbl">Years of<br>Excellence</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-tag">Our Story</p>
+        <h2 class="section-title">Crafted with<br><em>Passion & Fire</em></h2>
+        <p class="section-body" style="margin-bottom:20px;">
+          Spice & Ember was born from a single belief — that Indian cuisine deserves the same reverence given to the world's finest dining traditions. Our chefs bring 20+ years of mastery, infusing heirloom recipes with contemporary technique.
+        </p>
+        <p class="section-body">
+          Every dish tells a story of region, season, and memory. From the slow-smoked tandoor to the hand-ground masalas, nothing here is rushed. We cook the way it was always meant to be done.
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-num">48+</div>
+            <div class="stat-lbl">Signature Dishes</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">14+ </div>
+            <div class="stat-lbl">Happy Guests</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">4.9</div>
+            <div class="stat-lbl">Google Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="section-inner">
+    <p class="section-tag">Curated Selections</p>
+    <h2 class="section-title">Our <em>Signature</em> Menu</h2>
+    <div class="menu-tabs">
+      <button class="menu-tab active">Starters</button>
+      <button class="menu-tab">Mains</button>
+      <button class="menu-tab">Breads</button>
+      <button class="menu-tab">Desserts</button>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div class="menu-name">Ember-Kissed Seekh Kebab</div>
+          <div class="menu-price">₹420</div>
+        </div>
+        <p class="menu-desc">Minced lamb with saffron, charred over live coal. Served with house-smoked chutney and pickled onions.</p>
+        <span class="menu-tag">Chef's Pick</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div class="menu-name">Mushroom Galawat</div>
+          <div class="menu-price">₹340</div>
+        </div>
+        <p class="menu-desc">Inspired by the Lucknowi galouti — wild mushrooms with 27 spices, melt-on-tongue texture.</p>
+        <span class="menu-tag">Vegetarian</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div class="menu-name">Tandoori Prawn Cascade</div>
+          <div class="menu-price">₹580</div>
+        </div>
+        <p class="menu-desc">Tiger prawns marinated in coastal masala, slow-roasted in the tandoor. Pomegranate glaze finish.</p>
+        <span class="menu-tag">Seafood</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div class="menu-name">Smoked Dal Bukhara</div>
+          <div class="menu-price">₹290</div>
+        </div>
+        <p class="menu-desc">Black lentils slow-cooked for 18 hours over wood fire. A recipe unchanged since 1995.</p>
+        <span class="menu-tag">Heritage</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div class="menu-name">Chettinad Devilled Chicken</div>
+          <div class="menu-price">₹480</div>
+        </div>
+        <p class="menu-desc">South India's boldest flavour — whole spices, kalpasi, marathi mokku. Not for the faint of palate.</p>
+        <span class="menu-tag">Spicy 🌶</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div class="menu-name">Paneer Zafrani</div>
+          <div class="menu-price">₹360</div>
+        </div>
+        <p class="menu-desc">Hand-pressed cottage cheese in a royal saffron & cashew gravy. Finished with rose water.</p>
+        <span class="menu-tag">Signature</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-title-wrap">
+    <p class="section-tag">Visual Feast</p>
+    <h2 class="section-title">From Our <em>Kitchen</em></h2>
+  </div>
+  <div class="gallery-scroll">
+    <div class="gallery-item g1">
+      <div class="gallery-item-inner">🍖</div>
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Tandoor Specials</span></div>
+    </div>
+    <div class="gallery-item g2">
+      <div class="gallery-item-inner">🥘</div>
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Curries</span></div>
+    </div>
+    <div class="gallery-item g3">
+      <div class="gallery-item-inner">🍛</div>
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Biryani</span></div>
+    </div>
+    <div class="gallery-item g4">
+      <div class="gallery-item-inner">🍮</div>
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Desserts</span></div>
+    </div>
+    <div class="gallery-item g5">
+      <div class="gallery-item-inner">🫕</div>
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Chef Specials</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-inner">
+    <p class="section-tag">Guest Voices</p>
+    <h2 class="section-title">What They <em>Say</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">The Seekh Kebab was unlike anything I've had. The smoke, the spice, the tenderness — it lingered on my mind for days.</p>
+        <div class="testi-name">Arjun Mehta</div>
+        <div class="testi-location">Mumbai · Verified Guest</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">We celebrated our anniversary here and the experience was flawless. The ambiance, the service, the food — all perfect.</p>
+        <div class="testi-name">Priya & Karthik</div>
+        <div class="testi-location">Chennai · Verified Guests</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">I've eaten at Michelin-starred restaurants worldwide. Spice & Ember belongs in that conversation. Seriously.</p>
+        <div class="testi-name">David Laurent</div>
+        <div class="testi-location">Paris · Food Critic</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reservation">
+  <div class="section-inner">
+    <div class="res-grid">
+      <div>
+        <p class="section-tag">Dining Experience</p>
+        <h2 class="section-title">Reserve Your<br><em>Table</em></h2>
+        <p class="section-body" style="margin-top:16px;">
+          We seat a limited number of guests each evening to ensure every table receives our full attention. Book ahead to secure your evening.
+        </p>
+        <div class="res-info" style="margin-top:48px;">
+          <div class="info-item">
+            <span class="info-icon">🕐</span>
+            <div>
+              <div class="info-label">Hours</div>
+              <div class="info-val">Lunch: 12 PM – 3 PM<br>Dinner: 7 PM – 11 PM<br>Closed on Tuesdays</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div>
+              <div class="info-label">Location</div>
+              <div class="info-val">42, Nungambakkam High Rd<br>Chennai, Tamil Nadu 600034</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">📞</span>
+            <div>
+              <div class="info-label">Reservations</div>
+              <div class="info-val">+91 98765 43210<br>hello@spiceandember.in</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="res-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+91 00000 00000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select>
+              <option value="">Select time</option>
+              <option>12:00 PM</option>
+              <option>1:00 PM</option>
+              <option>2:00 PM</option>
+              <option>7:00 PM</option>
+              <option>8:00 PM</option>
+              <option>9:00 PM</option>
+              <option>10:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Guests</label>
+            <select>
+              <option>1 Person</option>
+              <option>2 People</option>
+              <option>3 People</option>
+              <option>4 People</option>
+              <option>5+ People</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Occasion</label>
+            <select>
+              <option>Regular Dining</option>
+              <option>Anniversary</option>
+              <option>Birthday</option>
+              <option>Business Dinner</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea placeholder="Allergies, dietary needs, or special notes…"></textarea>
+        </div>
+        <button class="btn-reserve">Confirm Reservation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SPICE & EMBER</div>
+  <p class="footer-tagline">Where ancient recipes meet modern fire</p>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Menu</a>
+    <a href="#">Gallery</a>
+    <a href="#">Events</a>
+    <a href="#">Contact</a>
+    <a href="#">Instagram</a>
+  </div>
+  <div class="footer-divider"></div>
+  <p class="footer-bottom">© 2024 Spice & Ember. All rights reserved.</p>
+  <p class="footer-credit">Website by RK WebStudio · rk_webstudio_</p>
+</footer>
+
+<script>
+// Menu tab switching
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.menu-card, .testi-card, .stat, .info-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
